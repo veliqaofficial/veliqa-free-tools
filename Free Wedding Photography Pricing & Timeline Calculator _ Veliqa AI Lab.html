@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Wedding Photography Pricing &amp; Timeline Calculator | Veliqa AI Lab</title>
+  <meta name="description" content="Calculate your real wedding photography profit, true hourly rate, 3-tier client packages, and minute-by-minute wedding day timeline in seconds. 100% free tool — no signup required." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Free Wedding Photography Pricing &amp; Timeline Calculator" />
+  <meta property="og:description" content="Calculate true wedding photography net profit, effective hourly rate, and build a client-ready wedding day schedule in seconds." />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Wedding Photography Pricing & Timeline Calculator",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Veliqa AI Lab"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I calculate my true hourly rate as a wedding photographer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Subtract all direct costs (second shooter, travel, gear wear, album/prints, and tax reserve) from your package price, then divide net profit by total hours worked—including shooting, culling/editing, and client admin."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long should a wedding photography timeline allow for portraits?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Plan 30 to 45 minutes for couple portraits, 25 to 30 minutes for family formals, and 15 to 20 minutes for golden hour portraits before reception speeches."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a low-cost alternative to HoneyBook or Dubsado for wedding photographers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Many solo and boutique wedding photographers use a structured Excel or Google Sheets Client CRM with automated payment trackers, email templates, and workflow checklists instead of paying $39 to $79 per month."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-alt: #F5F1EB;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --border: #E7E2DA;
+      --accent: #B45309;
+      --accent-dark: #92400E;
+      --accent-soft: #FEF3C7;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --warn: #B91C1C;
+      --warn-soft: #FEE2E2;
+      --radius: 14px;
+      --shadow: 0 2px 12px rgba(28, 25, 23, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Top Nav */
+    header {
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #FFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Georgia, serif;
+      font-size: 0.95rem;
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #FFF;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--accent-dark); }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 24px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.75rem, 4vw, 2.55rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      max-width: 740px;
+      margin: 0 auto 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* Tool Tabs */
+    .tabs-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 22px 0 24px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      color: #FFF;
+      border-color: var(--ink);
+    }
+
+    /* Workspace Grid */
+    .tool-panel { display: none; }
+    .tool-panel.active { display: block; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-family: Georgia, serif;
+      font-size: 1.18rem;
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-bottom: 18px;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 500px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: var(--bg);
+      color: var(--ink);
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #FFF;
+    }
+
+    /* KPI Results */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .status-banner {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .status-ok { background: var(--ok-soft); color: var(--ok); }
+    .status-warn { background: var(--warn-soft); color: var(--warn); }
+
+    /* Tiers */
+    .tier-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tier-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #FFF;
+      gap: 10px;
+    }
+
+    .tier-row.highlight {
+      border-color: var(--accent);
+      background: #FFFBEB;
+    }
+
+    .tier-name { font-weight: 700; font-size: 0.9rem; }
+    .tier-desc { font-size: 0.78rem; color: var(--muted); }
+    .tier-price { font-weight: 800; font-size: 1.05rem; white-space: nowrap; }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #FFF;
+      flex: 1;
+    }
+    .btn-primary:hover { background: #332E2A; }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--border); }
+
+    /* Timeline List */
+    .timeline-list {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 12px;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .tl-time {
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--accent-dark);
+    }
+
+    .tl-title { font-weight: 700; font-size: 0.9rem; }
+    .tl-note { font-size: 0.79rem; color: var(--muted); }
+
+    /* Upsell Offer Card */
+    .offer-card {
+      margin: 28px 0;
+      background: linear-gradient(135deg, #1C1917 0%, #292524 100%);
+      color: #FAF8F5;
+      border-radius: 18px;
+      padding: 28px 26px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 22px;
+      align-items: center;
+      box-shadow: 0 12px 30px rgba(28, 25, 23, 0.14);
+    }
+
+    @media (max-width: 720px) {
+      .offer-card { grid-template-columns: 1fr; padding: 22px 18px; }
+    }
+
+    .offer-badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.2);
+      color: #FCD34D;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .offer-card h2 {
+      font-family: Georgia, serif;
+      font-size: 1.48rem;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .offer-card p {
+      color: #D6D3D1;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .offer-bullets {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.87rem;
+      color: #E7E5E4;
+    }
+
+    .offer-cta-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .offer-price {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #FFF;
+      line-height: 1;
+    }
+
+    .offer-price-sub {
+      font-size: 0.8rem;
+      color: #A8A29E;
+      margin: 6px 0 16px;
+    }
+
+    .offer-btn {
+      display: block;
+      width: 100%;
+      background: #F59E0B;
+      color: #1C1917;
+      font-weight: 800;
+      font-size: 0.94rem;
+      padding: 13px 16px;
+      border-radius: 10px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .offer-btn:hover { background: #FBBF24; transform: translateY(-1px); }
+
+    /* FAQ & Footer */
+    .faq-section {
+      margin: 32px 0 42px;
+    }
+
+    .faq-section h2 {
+      font-family: Georgia, serif;
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .faq-item h3 {
+      font-size: 0.94rem;
+      margin-bottom: 6px;
+    }
+
+    .faq-item p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 0 34px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--ink);
+      color: #FFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      transition: all 0.22s ease;
+      z-index: 60;
+      pointer-events: none;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="brand-mark">V</span>
+        <span>Veliqa AI Lab · Free Tools</span>
+      </div>
+      <a class="nav-cta" href="https://veliqaailab.gumroad.com/l/fqvmti?utm_source=cf_pages&utm_medium=free_tool&utm_campaign=wedding_calc_nav" target="_blank" rel="noopener">
+        Full Wedding CRM ($19) →
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">100% Free · No Signup Required</span>
+      <h1>Wedding Photography Pricing, Profit &amp; Timeline Calculator</h1>
+      <p>Find your true hourly rate after editing, taxes, and second-shooter costs—and build a client-ready wedding day schedule in 30 seconds.</p>
+    </section>
+
+    <div class="tabs-bar" role="tablist">
+      <button class="tab-btn active" data-tab="pricing" role="tab" aria-selected="true">1. Pricing &amp; Profit Calculator</button>
+      <button class="tab-btn" data-tab="timeline" role="tab" aria-selected="false">2. Wedding Day Timeline Builder</button>
+    </div>
+
+    <!-- TAB 1: PRICING & PROFIT -->
+    <section id="panel-pricing" class="tool-panel active">
+      <div class="grid">
+        <div class="card">
+          <h2 class="card-title">Your Shoot Numbers</h2>
+          <p class="card-sub">Adjust any field to see real take-home profit and 3-tier pricing instantly.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="pkgPrice">Current Package Price ($)</label>
+              <input id="pkgPrice" type="number" min="0" step="50" value="2800" />
+            </div>
+            <div class="field">
+              <label for="targetRate">Target Net Hourly Rate ($/hr)</label>
+              <input id="targetRate" type="number" min="10" step="5" value="75" />
+            </div>
+            <div class="field">
+              <label for="shootHrs">Wedding Day Shoot Hours</label>
+              <input id="shootHrs" type="number" min="1" max="20" step="0.5" value="8" />
+            </div>
+            <div class="field">
+              <label for="editHrs">Culling, Editing &amp; Admin Hours</label>
+              <input id="editHrs" type="number" min="0" max="80" step="1" value="18" />
+            </div>
+            <div class="field">
+              <label for="secondShooter">Second Shooter Cost ($)</label>
+              <input id="secondShooter" type="number" min="0" step="25" value="400" />
+            </div>
+            <div class="field">
+              <label for="travelGear">Travel, Gear &amp; Gallery Cost ($)</label>
+              <input id="travelGear" type="number" min="0" step="10" value="180" />
+            </div>
+            <div class="field">
+              <label for="albumCost">Album / Prints / Delivery ($)</label>
+              <input id="albumCost" type="number" min="0" step="25" value="120" />
+            </div>
+            <div class="field">
+              <label for="taxPct">Tax Reserve (%)</label>
+              <input id="taxPct" type="number" min="0" max="50" step="1" value="25" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">True Profit Breakdown</h2>
+          <p class="card-sub">Calculated across <strong id="totalHrsLabel">26</strong> total hours (shoot + editing/admin).</p>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">Net Take-Home</div>
+              <div class="kpi-val" id="netProfitVal">$1,575</div>
+              <div class="kpi-note" id="marginVal">56% profit margin</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">True Hourly Rate</div>
+              <div class="kpi-val" id="hourlyVal">$60.58/hr</div>
+              <div class="kpi-note" id="recPriceVal">Min for target: $3,300</div>
+            </div>
+          </div>
+
+          <div id="rateBanner" class="status-banner status-warn">
+            You are $14.42/hr below your $75/hr target. Consider raising your Signature package to $3,300.
+          </div>
+
+          <div class="tier-list" id="tierList"></div>
+
+          <div class="btn-row">
+            <button class="btn-primary" id="copyQuoteBtn" type="button">Copy 3-Tier Client Quote</button>
+            <button class="btn-secondary" id="resetPricingBtn" type="button">Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TIMELINE BUILDER -->
+    <section id="panel-timeline" class="tool-panel">
+      <div class="grid">
+        <div class="card">
+          <h2 class="card-title">Wedding Schedule Inputs</h2>
+          <p class="card-sub">Build a stress-free photography timeline to send directly to your couple.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="ceremonyTime">Ceremony Start Time</label>
+              <input id="ceremonyTime" type="time" value="16:00" />
+            </div>
+            <div class="field">
+              <label for="firstLook">Doing a First Look?</label>
+              <select id="firstLook">
+                <option value="yes" selected>Yes (Portraits Before Ceremony)</option>
+                <option value="no">No (Traditional — After Ceremony)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="portraitMins">Couple Portraits Duration</label>
+              <select id="portraitMins">
+                <option value="30">30 minutes</option>
+                <option value="45" selected>45 minutes</option>
+                <option value="60">60 minutes</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="receptionHrs">Reception Coverage</label>
+              <select id="receptionHrs">
+                <option value="3">3 hours</option>
+                <option value="4" selected>4 hours</option>
+                <option value="5">5 hours</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Client-Ready Photo Timeline</h2>
+          <p class="card-sub">Automatically spaced with buffer time so you never fall behind.</p>
+          <div class="timeline-list" id="timelineList"></div>
+          <div class="btn-row">
+            <button class="btn-primary" id="copyTimelineBtn" type="button">Copy Timeline for Client Email</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UPSELL CARD (UNIVERSAL PRODUCT SLOT) -->
+    <section class="offer-card" aria-label="Wedding Photographer Client CRM">
+      <div>
+        <span class="offer-badge">HoneyBook &amp; Dubsado Alternative</span>
+        <h2>Stop paying $39–$79/month just to track wedding clients &amp; payments.</h2>
+        <p>Run your entire studio in one clean <strong>Wedding Photographer Client CRM &amp; Workflow System</strong> — built for Google Sheets, Excel &amp; Notion with zero monthly subscriptions.</p>
+        <ul class="offer-bullets">
+          <li>✓ 5-Tab Automated Client CRM &amp; Payment Tracker (257 live formulas)</li>
+          <li>✓ 7-Page Wedding Workflow Playbook &amp; Bridal Email Vault PDF</li>
+          <li>✓ Ready-to-Import Notion CSV Pack + Shot List Checklists</li>
+        </ul>
+      </div>
+      <div class="offer-cta-box">
+        <div class="offer-price">$19</div>
+        <div class="offer-price-sub">One-time payment · Instant download</div>
+        <a class="offer-btn" href="https://veliqaailab.gumroad.com/l/fqvmti?utm_source=cf_pages&utm_medium=free_tool&utm_campaign=wedding_calc_card" target="_blank" rel="noopener">
+          Get the Full CRM System →
+        </a>
+      </div>
+    </section>
+
+    <!-- SEO FAQ SECTION -->
+    <section class="faq-section">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3>How much should I set aside for wedding photography taxes?</h3>
+          <p>Most independent US wedding photographers reserve 25%–30% of net profit (after direct shoot expenses) for self-employment and income taxes.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why does a 3-tier quote book more weddings?</h3>
+          <p>Giving couples an Essential, Signature, and Luxury option anchors your mid-tier package as the smartest value instead of forcing a yes/no price decision.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I run a wedding studio without expensive monthly CRM software?</h3>
+          <p>Yes. A well-structured spreadsheet CRM handles leads, retainers, final payment reminders, timelines, and delivery deadlines for a one-time cost.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Built by <a href="https://veliqaailab.gumroad.com" target="_blank" rel="noopener" style="text-decoration: underline;">Veliqa AI Lab</a> · Free Digital Tools &amp; Workflow Systems
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Copied to clipboard!</div>
+
+  <script>
+    // Universal config — easy to expand with future tools/offers
+    const VELIQA_TOOLS_CONFIG = {
+      activeOfferCode: "OFF-817145",
+      gumroadUrl: "https://veliqaailab.gumroad.com/l/fqvmti"
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function fmtUSD(n) {
+      return "$" + Math.round(n).toLocaleString("en-US");
+    }
+
+    function round50(n) {
+      return Math.max(500, Math.ceil(n / 50) * 50);
+    }
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        document.querySelectorAll(".tool-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        $("panel-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Pricing calculator
+    let lastQuoteText = "";
+
+    function calcPricing() {
+      const pkg = Math.max(0, parseFloat($("pkgPrice").value) || 0);
+      const target = Math.max(1, parseFloat($("targetRate").value) || 75);
+      const shootHrs = Math.max(1, parseFloat($("shootHrs").value) || 8);
+      const editHrs = Math.max(0, parseFloat($("editHrs").value) || 0);
+      const second = Math.max(0, parseFloat($("secondShooter").value) || 0);
+      const travel = Math.max(0, parseFloat($("travelGear").value) || 0);
+      const album = Math.max(0, parseFloat($("albumCost").value) || 0);
+      const taxPct = Math.min(60, Math.max(0, parseFloat($("taxPct").value) || 0));
+
+      const totalHrs = shootHrs + editHrs;
+      const directCosts = second + travel + album;
+      const preTax = Math.max(0, pkg - directCosts);
+      const taxAmt = preTax * (taxPct / 100);
+      const netProfit = pkg - directCosts - taxAmt;
+      const margin = pkg > 0 ? Math.round((netProfit / pkg) * 100) : 0;
+      const hourly = totalHrs > 0 ? netProfit / totalHrs : 0;
+
+      // Minimum package price to hit target net hourly rate after tax
+      const neededNet = target * totalHrs;
+      const taxFactor = Math.max(0.2, 1 - taxPct / 100);
+      const minPkg = round50((neededNet / taxFactor) + directCosts);
+
+      $("totalHrsLabel").textContent = totalHrs.toFixed(totalHrs % 1 ? 1 : 0);
+      $("netProfitVal").textContent = fmtUSD(netProfit);
+      $("marginVal").textContent = `${margin}% net margin (after ${fmtUSD(directCosts)} costs & ${fmtUSD(taxAmt)} tax)`;
+      $("hourlyVal").textContent = `$${hourly.toFixed(2)}/hr`;
+      $("recPriceVal").textContent = `Min for $${target}/hr: ${fmtUSD(minPkg)}`;
+
+      const banner = $("rateBanner");
+      if (hourly >= target) {
+        banner.className = "status-banner status-ok";
+        banner.textContent = `Healthy pricing! You are earning $${(hourly - target).toFixed(2)}/hr above your $${target}/hr target.`;
+      } else {
+        banner.className = "status-banner status-warn";
+        banner.textContent = `Underpriced by $${(target - hourly).toFixed(2)}/hr. Raise your Signature package to at least ${fmtUSD(minPkg)}.`;
+      }
+
+      const baseSig = Math.max(pkg, minPkg);
+      const essential = round50(baseSig * 0.75);
+      const signature = round50(baseSig);
+      const luxury = round50(baseSig * 1.38);
+
+      const tiers = [
+        { name: "Essential Collection", desc: `${Math.max(4, shootHrs - 2)} hrs coverage · Online gallery`, price: essential, hl: false },
+        { name: "Signature Collection (Most Popular)", desc: `${shootHrs} hrs + 2nd shooter · Full gallery & timeline help`, price: signature, hl: true },
+        { name: "Luxury Heirloom Collection", desc: `${shootHrs + 2} hrs + 2nd shooter · Engagement + heirloom album`, price: luxury, hl: false }
+      ];
+
+      $("tierList").innerHTML = tiers.map((t) => `
+        <div class="tier-row ${t.hl ? "highlight" : ""}">
+          <div>
+            <div class="tier-name">${t.name}</div>
+            <div class="tier-desc">${t.desc}</div>
+          </div>
+          <div class="tier-price">${fmtUSD(t.price)}</div>
+        </div>
+      `).join("");
+
+      lastQuoteText = [
+        "WEDDING PHOTOGRAPHY COLLECTIONS",
+        ...tiers.map((t) => `• ${t.name}: ${fmtUSD(t.price)} — ${t.desc}`),
+        "",
+        "Reply with your favorite collection and I'll send over the booking link & timeline guide!"
+      ].join("\n");
+    }
+
+    ["pkgPrice", "targetRate", "shootHrs", "editHrs", "secondShooter", "travelGear", "albumCost", "taxPct"].forEach((id) => {
+      $(id).addEventListener("input", calcPricing);
+    });
+
+    $("resetPricingBtn").addEventListener("click", () => {
+      $("pkgPrice").value = 2800;
+      $("targetRate").value = 75;
+      $("shootHrs").value = 8;
+      $("editHrs").value = 18;
+      $("secondShooter").value = 400;
+      $("travelGear").value = 180;
+      $("albumCost").value = 120;
+      $("taxPct").value = 25;
+      calcPricing();
+      showToast("Reset to default studio numbers");
+    });
+
+    $("copyQuoteBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(lastQuoteText).then(() => showToast("3-Tier Client Quote copied!"));
+    });
+
+    // Timeline builder
+    let lastTimelineText = "";
+
+    function minsToTime(totalMins) {
+      const m = ((totalMins % 1440) + 1440) % 1440;
+      let h = Math.floor(m / 60);
+      const min = m % 60;
+      const ampm = h >= 12 ? "PM" : "AM";
+      h = h % 12 || 12;
+      return `${h}:${String(min).padStart(2, "0")} ${ampm}`;
+    }
+
+    function calcTimeline() {
+      const raw = $("ceremonyTime").value || "16:00";
+      const [hh, mm] = raw.split(":").map(Number);
+      const ceremony = (hh || 16) * 60 + (mm || 0);
+      const firstLook = $("firstLook").value === "yes";
+      const portMins = parseInt($("portraitMins").value, 10) || 45;
+      const recHrs = parseInt($("receptionHrs").value, 10) || 4;
+
+      const items = [];
+      if (firstLook) {
+        const flStart = ceremony - (portMins + 60);
+        items.push({ t: flStart - 90, title: "Details & Getting Ready", note: "Rings, dress, invitations, candid prep" });
+        items.push({ t: flStart, title: "First Look & Couple Portraits", note: `${portMins} min relaxed portraits before guests arrive` });
+        items.push({ t: flStart + portMins, title: "Wedding Party & Immediate Family", note: "30 min group portraits + 30 min hide-away buffer" });
+        items.push({ t: ceremony, title: "Wedding Ceremony", note: "Processional, vows, ring exchange, recessional" });
+        items.push({ t: ceremony + 45, title: "Cocktail Hour & Extended Family", note: "20 min remaining family shots + candid mingling" });
+        items.push({ t: ceremony + 105, title: "Golden Hour Portraits", note: "15 min sunset couple photos before dinner" });
+        items.push({ t: ceremony + 120, title: "Grand Entrance, Dinner & Toasts", note: "Reception coverage begins" });
+        items.push({ t: ceremony + 120 + recHrs * 60, title: "Grand Exit / Coverage Ends", note: "Sparkler send-off or final dance floor candids" });
+      } else {
+        items.push({ t: ceremony - 120, title: "Details & Getting Ready", note: "Flatlays, dress, separate partner prep" });
+        items.push({ t: ceremony - 45, title: "Separate Wedding Party Shots", note: "Keep partners hidden before aisle walk" });
+        items.push({ t: ceremony, title: "Wedding Ceremony", note: "Processional, vows, ring exchange, recessional" });
+        items.push({ t: ceremony + 45, title: "Family Formals", note: "25 min structured family list right after ceremony" });
+        items.push({ t: ceremony + 70, title: "Couple Portraits", note: `${portMins} min portraits during cocktail hour` });
+        items.push({ t: ceremony + 70 + portMins, title: "Grand Entrance, Dinner & Toasts", note: "Reception coverage begins" });
+        items.push({ t: ceremony + 70 + portMins + recHrs * 60, title: "Grand Exit / Coverage Ends", note: "Final send-off photos" });
+      }
+
+      $("timelineList").innerHTML = items.map((it) => `
+        <div class="tl-item">
+          <div class="tl-time">${minsToTime(it.t)}</div>
+          <div>
+            <div class="tl-title">${it.title}</div>
+            <div class="tl-note">${it.note}</div>
+          </div>
+        </div>
+      `).join("");
+
+      lastTimelineText = [
+        "SUGGESTED WEDDING DAY PHOTOGRAPHY TIMELINE",
+        ...items.map((it) => `${minsToTime(it.t)} — ${it.title} (${it.note})`),
+        "",
+        "Built with Veliqa AI Lab Free Wedding Timeline Builder"
+      ].join("\n");
+    }
+
+    ["ceremonyTime", "firstLook", "portraitMins", "receptionHrs"].forEach((id) => {
+      $(id).addEventListener("input", calcTimeline);
+      $(id).addEventListener("change", calcTimeline);
+    });
+
+    $("copyTimelineBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(lastTimelineText).then(() => showToast("Wedding Timeline copied!"));
+    });
+
+    calcPricing();
+    calcTimeline();
+  </script>
+</body>
+</html>
